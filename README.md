@@ -26,6 +26,13 @@ graph TD
     UI -->|8. Renders Cards & Badges| User
 ```
 
+### 🖼️ Textual Architecture Flow
+```text
+[User] -> [Frontend UI] -> [FastAPI Backend] -> [Tool Script] -> [Ollama LLM]
+  ^                                                                     |
+  |-----------------------(Returns JSON)--------------------------------|
+```
+
 ## ✨ Features
 - **Local Intelligence**: Runs entirely on your machine using Ollama. No data leaves your system.
 - **Structured Output**: Generates valid JSON test cases with IDs, titles, steps, and expected results.
