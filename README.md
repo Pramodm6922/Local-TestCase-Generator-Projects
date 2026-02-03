@@ -3,6 +3,29 @@
 ## 🚀 Overview
 A local, privacy-focused tool that generates comprehensive test cases from natural language descriptions using the **Ollama** LLM (Llama 3.2). Built with a **FastAPI** backend and a premium **HTML/JS** frontend, following the **B.L.A.S.T.** protocol (Blueprint, Link, Architect, Stylize, Trigger) and **A.N.T.** 3-Layer Architecture.
 
+## 🧠 System Architecture
+
+The following diagram illustrates the data flow through the 3-Layer Architecture:
+
+```mermaid
+graph TD
+    User([👤 User]) -->|1. Enters Feature Description| UI[💻 Frontend UI (HTML/JS)]
+    UI -->|2. POST /generate| API[🚀 Backend API (FastAPI)]
+    
+    subgraph "Layer 3: Execution Tools"
+        API -->|3. Calls Tool| Tool[🛠️ tools/generate_cases.py]
+    end
+    
+    subgraph "Local Intelligence"
+        Tool -->|4. Sends Prompt| Ollama[🦙 Ollama (Llama 3.2)]
+        Ollama -->|5. Returns JSON| Tool
+    end
+    
+    Tool -->|6. Validates JSON| API
+    API -->|7. Returns Response| UI
+    UI -->|8. Renders Cards & Badges| User
+```
+
 ## ✨ Features
 - **Local Intelligence**: Runs entirely on your machine using Ollama. No data leaves your system.
 - **Structured Output**: Generates valid JSON test cases with IDs, titles, steps, and expected results.
@@ -46,15 +69,15 @@ A local, privacy-focused tool that generates comprehensive test cases from natur
 
 ## 🏗️ Project Structure
 ```
-├── architecture/       # Technical SOPs (Layer 1)
-├── backend/           # FastAPI Server API Layer
-├── frontend/          # HTML/CSS/JS Assets
-├── tools/             # Atomic, Deterministic Tools (Layer 3)
+├── architecture/       # Layer 1: Technical SOPs (Logic)
+├── backend/            # Layer 2: API Gateway (Navigation)
+├── tools/              # Layer 3: Atomic Scripts (Execution)
 │   └── generate_cases.py
-├── findings.md        # Research & Notes
-├── task_plan.md       # Project Roadmap
-└── server.py          # Entry point
+├── frontend/           # Presentation Layer
+├── findings.md         # Research & Project Context
+├── task_plan.md        # Execution Roadmap
+└── server.py           # Entry point
 ```
 
 ## 🤝 Contribution
-Follow the B.L.A.S.T. protocol for any updates. logic changes must be reflected in `architecture/` SOPs first.
+Follow the B.L.A.S.T. protocol for any updates. Logic changes must be reflected in `architecture/` SOPs first.
