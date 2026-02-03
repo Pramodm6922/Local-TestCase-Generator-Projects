@@ -21,3 +21,5 @@
     - Feature: Added Priority Badges (High/Medium/Low) to UI.
     - Feature: Added "Copy JSON" and "Download JSON" buttons for payload delivery.
     - Refinement: Restarted server to ensure architectural stability.
+- Repository pushed to GitHub: https://github.com/Pramodm6922/AI-Tester-BluePrint-Project.git
+- Project Status: LIVE & ARCHIVED.
